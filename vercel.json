@@ -3,6 +3,16 @@
   "rewrites": [
     {
       "source": "/v1/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sistema-valora-f-git-dev-martha1987mmm-7761s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://valora-api-staging-9vz6.onrender.com/v1/:path*"
+    },
+    {
+      "source": "/v1/:path*",
       "destination": "https://valora-api-faau.onrender.com/v1/:path*"
     },
     {
