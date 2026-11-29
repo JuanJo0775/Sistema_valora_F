@@ -11,7 +11,7 @@ import { useSession } from './session';
 import { setPinShapes, usePinShapes } from '../stores/pinShapePref';
 import { BackLink } from '../../shared/ui/BackLink';
 import { SelectField } from '../../shared/ui/SelectField';
-import { isUsabilityMode, setUsabilityMode } from '../../shared/usabilityMode';
+import { isUsabilityMode, setUsabilityMode, usabilityAvailable } from '../../shared/usabilityMode';
 import { SettingSwitch } from './SettingSwitch';
 import { ThemeChoice } from './ThemeChoice';
 import './auth.css';
@@ -99,23 +99,25 @@ export function Settings() {
           </div>
         </section>
       )}
-      <section className="profile-block" aria-labelledby="pruebas">
-        <h2 id="pruebas" className="eyebrow">
-          Pruebas del equipo
-        </h2>
-        <ul className="settings-list profile-card">
-          {/* #28: solo para la prueba de usabilidad; se quita al cerrar la #28. */}
-          <SettingSwitch
-            title="Modo prueba de usabilidad"
-            description="Muestra el cronómetro al registrar (EC-01). Es solo para pruebas con personas."
-            on={testing}
-            onChange={(on) => {
-              setUsabilityMode(on);
-              setTesting(on);
-            }}
-          />
-        </ul>
-      </section>
+      {usabilityAvailable() && (
+        <section className="profile-block" aria-labelledby="pruebas">
+          <h2 id="pruebas" className="eyebrow">
+            Pruebas del equipo
+          </h2>
+          <ul className="settings-list profile-card">
+            {/* #28: solo para la prueba de usabilidad; se quita al cerrar la #28. */}
+            <SettingSwitch
+              title="Modo prueba de usabilidad"
+              description="Muestra el cronómetro al registrar (EC-01). Es solo para pruebas con personas."
+              on={testing}
+              onChange={(on) => {
+                setUsabilityMode(on);
+                setTesting(on);
+              }}
+            />
+          </ul>
+        </section>
+      )}
       <AdvancedOptions />
     </section>
   );
