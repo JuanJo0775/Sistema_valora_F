@@ -1,4 +1,4 @@
-import { type SyntheticEvent, useEffect, useRef, useState } from 'react';
+import { type SyntheticEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { restoreFocus } from '../../shared/focus';
 import { api, call } from '../../shared/api';
 import { ErrorState } from '../../shared/ui/ErrorState';
@@ -22,11 +22,13 @@ export function MerchantReport({ establishmentId }: { establishmentId: string })
   const wasOpen = useRef(false);
 
   // El botón que abre el formulario desaparece: al cancelar el foco vuelve a él, y al enviar pasa
-  // al mensaje de resultado (WCAG 2.4.3).
-  useEffect(() => {
+  // al mensaje de resultado (WCAG 2.4.3). Van en useLayoutEffect, como en MerchantPromotions
+  // (#243): el foco tiene que quedar puesto en el mismo commit en que aparece el mensaje; con
+  // useEffect, en la CI llegaba tarde y el foco se quedaba en <body>.
+  useLayoutEffect(() => {
     if (sent) restoreFocus(sentRef.current);
   }, [sent]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open && wasOpen.current) triggerRef.current?.focus();
     wasOpen.current = open;
   }, [open]);
