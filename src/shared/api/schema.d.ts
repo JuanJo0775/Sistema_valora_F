@@ -1936,7 +1936,7 @@ export interface components {
              */
             id: string;
             /** @enum {string} */
-            reason: "apelacion" | "desviacion" | "sin_referencia" | "rafaga" | "marcado" | "discrepancia_oficial" | "verificacion_comercio";
+            reason: "apelacion" | "desviacion" | "sin_referencia" | "rafaga" | "marcado" | "verificacion_comercio";
             /** @description Producto y presentación, por ejemplo «Arroz Diana · 500 g». */
             productName: string;
             establishmentName: string;
@@ -3688,7 +3688,7 @@ export interface operations {
     getModerationQueue: {
         parameters: {
             query?: {
-                reason?: "apelacion" | "desviacion" | "sin_referencia" | "rafaga" | "marcado" | "discrepancia_oficial" | "verificacion_comercio";
+                reason?: "apelacion" | "desviacion" | "sin_referencia" | "rafaga" | "marcado" | "verificacion_comercio";
                 limit?: components["parameters"]["Limit"];
             };
             header?: never;

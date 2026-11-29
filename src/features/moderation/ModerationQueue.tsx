@@ -18,7 +18,6 @@ export const REASONS: Record<Reason, string> = {
   rafaga: 'Muchos reportes seguidos',
   marcado: 'Marcado como dudoso',
   apelacion: 'Apelación',
-  discrepancia_oficial: 'Distinto al precio oficial',
   verificacion_comercio: 'Verificación de comercio',
 };
 
