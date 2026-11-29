@@ -3,8 +3,11 @@ import { choose } from '../../test/choose';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NO_SESSION, sessionAs, stubApi } from '../../test/fakeApi';
+import { currentHost } from '../../shared/host';
 import { SessionProvider } from './SessionProvider';
 import { Settings } from './Settings';
+
+vi.mock('../../shared/host', () => ({ currentHost: vi.fn(() => 'localhost') }));
 
 const renderSettings = () =>
   render(
@@ -125,6 +128,15 @@ describe('ajustes', () => {
 
     expect(screen.getByRole('button', { name: /^Municipio/ })).toHaveTextContent('Calarcá');
     expect(localStorage.getItem('valora:municipio')).toBe('calarca');
+  });
+
+  it('en producción no ofrece las pruebas del equipo', () => {
+    vi.mocked(currentHost).mockReturnValue('www.valoora.app');
+    renderSettings();
+
+    expect(screen.queryByRole('switch', { name: 'Modo prueba de usabilidad' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Pruebas del equipo' })).toBeNull();
+    vi.mocked(currentHost).mockReturnValue('localhost');
   });
 
   it('el modo prueba de usabilidad se enciende y queda recordado', () => {
