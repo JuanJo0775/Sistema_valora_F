@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { restoreFocus } from '../../shared/focus';
 import { api, ApiError, call } from '../../shared/api';
 import type { components } from '../../shared/api/schema';
@@ -65,8 +65,9 @@ function PricePanel() {
   const hadSelection = useRef(false);
 
   // Al guardar o cancelar, el formulario de precio desaparece: el foco vuelve al buscador y no se
-  // pierde en <body> (WCAG 2.4.3). El aviso del resultado solo toma el foco si este se perdió.
-  useEffect(() => {
+  // pierde en <body> (WCAG 2.4.3). El aviso del resultado solo toma el foco si este se perdió. Se
+  // coloca en el mismo commit: con useEffect el foco podía verse un instante en <body>.
+  useLayoutEffect(() => {
     if (selection) {
       hadSelection.current = true;
       return;
@@ -77,7 +78,7 @@ function PricePanel() {
   }, [selection]);
 
   // El resultado de una acción recibe el foco: el botón que la pidió ya no existe o cambió.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (notice) restoreFocus(noticeRef.current);
   }, [notice]);
 

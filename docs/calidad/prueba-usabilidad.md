@@ -15,7 +15,7 @@ Guía práctica para aplicar el **protocolo de MC-E4 en Notion** con la app real
 ## Antes de empezar
 
 1. Usa un celular con la app instalada (PWA) o abierta en el navegador, con una cuenta reportante de prueba creada para la sesión. Nunca uses la cuenta personal del participante.
-2. En **Yo → Ajustes**, enciende **«Modo prueba de usabilidad»**. Al registrar aparece un cronómetro arriba a la derecha y, al terminar, «Registrado en N s.».
+2. En **Yo → Ajustes**, enciende **«Modo prueba de usabilidad»**. Al registrar aparece un cronómetro arriba a la derecha y, al terminar, «Registrado en N s.». El interruptor solo existe en staging y en desarrollo local, no en producción (ver `guia-ronda-ec01-y-lector.md`).
 3. Revisa que el arroz de 500 g, el aceite de 1 litro y los huevos por docena estén en el catálogo, y que haya una tienda cercana.
 4. Lee al participante: *«Vamos a probar la app, no a ti. No hay respuestas malas. Piensa en voz alta si quieres. No te voy a ayudar mientras lo haces.»*
 5. **Consentimiento verbal:** es voluntario, se evalúa la app y no a la persona, y puede parar cuando quiera. Se anota solo un código (P01, P02…), el rango de edad y la experiencia con el celular; nunca el nombre, el teléfono ni la ubicación (EC-08).

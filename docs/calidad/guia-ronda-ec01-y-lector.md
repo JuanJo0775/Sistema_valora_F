@@ -10,7 +10,8 @@ Hoja para llevar a la sesión. El protocolo completo está en `prueba-usabilidad
 
 - [ ] **Una cuenta reportante de prueba por participante** (P01, P02…), creada antes y con el correo verificado (ADR-029). No se puede compartir: la misma cuenta, el mismo producto y la misma tienda en menos de 60 minutos dan «ya registraste este precio» (409), y más de 20 reportes por hora dan 429.
 - [ ] En cada cuenta, **Yo → Ajustes → «Modo prueba de usabilidad» encendido**. Comprueba que al abrir «+ Registrar precio» aparece el cronómetro arriba a la derecha.
-- [ ] El celular con la app abierta en `https://www.valoora.app` (o instalada), con datos o wifi, y la ubicación permitida.
+- [ ] El celular con la app abierta en **staging**, `https://sistema-valora-f-git-dev-martha1987mmm-7761s-projects.vercel.app` (el modo de prueba no existe en producción), con datos o wifi y la ubicación permitida. La dirección pide iniciar sesión en Vercel con la cuenta del equipo.
+- [ ] La semilla cargada en staging (workflow «Staging» con «Cargar la semilla») y la API despierta (la primera petición tarda cerca de un minuto).
 - [ ] La hoja de anotación impresa (abajo) y el cuestionario SUS de `prueba-usabilidad.md`.
 
 **Durante cada sesión:** lee la introducción y pide el consentimiento verbal del protocolo. Lee las tres tareas, una por una, sin decir dónde tocar:
